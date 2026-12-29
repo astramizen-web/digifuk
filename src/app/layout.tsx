@@ -21,6 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <head>
+        <script src="https://quge5.com/88/tag.min.js" data-zone="329297" async data-cfasync="false" />
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5LFVBR4P" />
         <script
           dangerouslySetInnerHTML={{
