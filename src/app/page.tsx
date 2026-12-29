@@ -397,6 +397,7 @@ export default function Home() {
   const shareGift = async () => {
     const giftUrl = new URL("/", window.location.origin);
     giftUrl.searchParams.set("gift", "1");
+    giftUrl.searchParams.set("card", "box");
     giftUrl.searchParams.set("utm_source", "friend_share");
     giftUrl.searchParams.set("utm_medium", "share");
     giftUrl.searchParams.set("utm_campaign", "gift_sutta");

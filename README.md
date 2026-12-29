@@ -8,6 +8,8 @@ Mint and Girls flavour show a ₹5 UPI checkout sheet. The sheet creates a QR co
 
 The “Gift sutta to your friend” button opens the device share sheet and falls back to copying a link. Gift links open a short digital-only welcome card before the interactive scene. Campaign links include `utm_campaign=gift_sutta`.
 
+Shared links use a Digi Fuk box image in their Open Graph preview at `https://digifuk.fun/opengraph-image.png`.
+
 The selector thumbnails are real India product listing photos: [Gold Flake Indie Mint](https://www.suttakart.com/product/30750445/Indie-Mint-Pack-of-10-Sticks) and [ESSE Special Gold](https://blinkit.com/prn/esse-special-gold/prid/673880). The animated cigarette cutouts are generated interpretations, not exact photos of those products. “Girls flavour” is a UI label, not a verified product name or popularity ranking.
 
 ## Run locally

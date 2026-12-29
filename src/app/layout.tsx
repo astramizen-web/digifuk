@@ -5,9 +5,15 @@ export const viewport: Viewport = {
   themeColor: "#0e0d0b",
 };
 
+const shareTitle = "A digital sutta for you | Digi Fuk";
+const shareDescription = "A friend sent you a digital sutta. Open it and tap to light it. No physical product is sent.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://digifuk.fun"),
   title: "Digi Fuk — Feel the spark",
   description: "A virtual cigarette that reacts to your breath.",
+  openGraph: { title: shareTitle, description: shareDescription, siteName: "Digi Fuk", type: "website" },
+  twitter: { card: "summary_large_image", title: shareTitle, description: shareDescription, images: ["/opengraph-image.png"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
