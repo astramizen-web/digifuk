@@ -385,7 +385,7 @@ export default function Home() {
     setPendingVariant(choice);
     setUnlockOpen(true);
   };
-  const confirmUnlock = () => {
+  const startDemoPurchase = () => {
     try { window.localStorage.setItem(unlockStorageKey, "true"); } catch {}
     setUnlocked(true);
     setVariant(pendingVariant);
@@ -449,9 +449,8 @@ export default function Home() {
             <div className="unlock-qr">{qrData ? <Image src={qrData} alt="UPI QR code to pay ₹5 to vivo7281@ptyes" width={196} height={196} unoptimized /> : <span>{qrError ? "QR unavailable" : "Loading QR…"}</span>}</div>
             <div className="unlock-payee"><strong>₹5.00</strong><span>UPI ID: vivo7281@ptyes</span><small>Check the recipient in your UPI app before paying.</small></div>
           </div>
-          <a className="unlock-buy" href={upiPaymentUrl}>Buy now · Open UPI app</a>
-          <button className="unlock-confirm" type="button" onClick={confirmUnlock}>I’ve paid — unlock on this device</button>
-          <p className="unlock-note">Payment is not automatically verified in this demo. Tap the button above after completing your UPI payment.</p>
+          <a className="unlock-buy" href={upiPaymentUrl} onClick={startDemoPurchase}>Buy now · Open UPI app</a>
+          <p className="unlock-note">Demo unlocks when Buy now is tapped. Payment is not automatically verified.</p>
         </section>
       </>}
     </main>

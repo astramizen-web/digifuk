@@ -4,7 +4,7 @@ An interactive Next.js cigarette scene with two photo variety selectors. It uses
 
 Two image circles at the upper-right switch to Mint and Girls flavour cutouts. Classic is the initial version.
 
-Mint and Girls flavour are locked behind a ₹5 UPI checkout sheet. The sheet creates a QR code locally for `vivo7281@ptyes` and offers a UPI app link. The current "I've paid" action is a demo self-confirmation stored in this browser; it does not verify a payment. A payment gateway with server-side confirmation is required before using this as an enforced paywall.
+Mint and Girls flavour show a ₹5 UPI checkout sheet. The sheet creates a QR code locally for `vivo7281@ptyes` and offers a UPI app link. Tapping Buy now unlocks both flavours on this device as a demo; it does not verify payment. A payment gateway with server-side confirmation is required for an enforced paywall.
 
 The selector thumbnails are real India product listing photos: [Gold Flake Indie Mint](https://www.suttakart.com/product/30750445/Indie-Mint-Pack-of-10-Sticks) and [ESSE Special Gold](https://blinkit.com/prn/esse-special-gold/prid/673880). The animated cigarette cutouts are generated interpretations, not exact photos of those products. “Girls flavour” is a UI label, not a verified product name or popularity ranking.
 

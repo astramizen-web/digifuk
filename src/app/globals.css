@@ -95,11 +95,9 @@ body { background: #0e0d0b; overflow: hidden; }
 .unlock-payee strong { color: #fff4e6; font-size: 27px; }
 .unlock-payee span { color: #f4ddca; font-size: 11px; overflow-wrap: anywhere; }
 .unlock-payee small { color: #a99a8d; font-size: 10px; line-height: 1.45; }
-.unlock-buy, .unlock-confirm { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; border-radius: 9px; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer; }
+.unlock-buy { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; border-radius: 9px; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer; }
 .unlock-buy { border: 1px solid #f18a52; background: #f18a52; color: #21120b; text-decoration: none; }
 .unlock-buy:hover { background: #ffa06d; }
-.unlock-confirm { margin-top: 9px; border: 1px solid #c2a1837a; background: #ffffff0b; color: #f5e6d8; }
-.unlock-confirm:hover { background: #ffffff20; }
 .unlock-sheet .unlock-note { margin-top: 12px; color: #988a7f; font-size: 10px; line-height: 1.45; text-align: center; }
 .theme-mint .atmosphere { background: radial-gradient(circle, #80b58b23, #436c4611 42%, transparent 69%); }
 .theme-girls .atmosphere { background: radial-gradient(circle, #d18a9f22, #8c4d6011 42%, transparent 69%); }
