@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import QRCode from "qrcode";
+
+const DotLottieReact = dynamic(
+  () => import("@lottiefiles/dotlottie-react").then((module) => module.DotLottieReact),
+  { ssr: false },
+);
 
 type Variant = "classic" | "mint" | "girls";
 type MicStatus = "idle" | "requesting" | "tap" | "calibrating" | "listening" | "error" | "unavailable";
@@ -472,7 +478,7 @@ export default function Home() {
         ))}
       </div>
       <button className="gift-share" type="button" onClick={() => void shareGift()} aria-label="Gift sutta to your friend">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.7" /><path d="M2 9h20M12 9v12M12 9C7 9 5 7.5 5 5.7 5 4.2 6 3 7.5 3 9.7 3 11.2 6 12 9Zm0 0c5 0 7-1.5 7-3.3C19 4.2 18 3 16.5 3 14.3 3 12.8 6 12 9Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>
+        <DotLottieReact src="/referral-gift.lottie" autoplay loop className="gift-animation" aria-hidden="true" />
         <span>Gift sutta to your friend</span>
       </button>
       {shareFeedback && <div className="gift-feedback" role="status">{shareFeedback}</div>}

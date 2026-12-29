@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@lottiefiles/dotlottie-react": "^0.22.6",
     "next": "^15.5.0",
     "qrcode": "^1.5.4",
     "react": "^19.1.0",
