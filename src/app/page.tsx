@@ -137,6 +137,7 @@ function Cigarette({ burning, smoking, variant }: { burning: boolean; smoking: b
 export default function Home() {
   const [burning, setBurning] = useState(false);
   const [smoking, setSmoking] = useState(false);
+  const [showStageVideo, setShowStageVideo] = useState(false);
   const variant: Variant = "classic";
   const [unlockOpen, setUnlockOpen] = useState(false);
   const [shareFallbackUrl, setShareFallbackUrl] = useState("");
@@ -434,7 +435,20 @@ export default function Home() {
   };
 
   return (
-    <main className={`scene theme-${variant}`} style={visualStyle} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
+    <main className={`scene theme-${variant}${showStageVideo ? " video-playing" : ""}`} style={visualStyle} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
+      <video
+        className="scene-video"
+        src="/320757_medium.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        tabIndex={-1}
+        onContextMenu={(event) => event.preventDefault()}
+        onDragStart={(event) => event.preventDefault()}
+      />
       <div className="atmosphere" />
       <div className="floor-shadow" />
       <button className={`mic-access mic-${micStatus}`} type="button" onClick={handleMicButton} disabled={micStatus === "requesting"} aria-label={micStatus === "listening" ? "Turn off microphone" : "Enable microphone"}>
@@ -442,16 +456,26 @@ export default function Home() {
         <span>{micLabel}</span>
       </button>
       <div
-        className="cigarette-holder"
-        tabIndex={0}
-        role="button"
-        aria-label="Upright cigarette. Tap to glow and enable microphone."
-        onPointerDown={activate}
-        onKeyDown={handleKeyDown}
+        className={`cigarette-holder${showStageVideo ? " video-active" : ""}`}
+        tabIndex={showStageVideo ? -1 : 0}
+        role={showStageVideo ? undefined : "button"}
+        aria-label={showStageVideo ? undefined : "Upright cigarette. Tap to glow and enable microphone."}
+        onPointerDown={showStageVideo ? undefined : activate}
+        onKeyDown={showStageVideo ? undefined : handleKeyDown}
       >
-        <Cigarette burning={burning} smoking={smoking} variant={variant} />
+        {!showStageVideo && <Cigarette burning={burning} smoking={smoking} variant={variant} />}
       </div>
       <div className="variant-stack" role="group" aria-label="Choose cigarette variety">
+        <button
+          className={`variant-choice variant-free${showStageVideo ? "" : " selected"}`}
+          type="button"
+          aria-label="Show free cigarette"
+          aria-pressed={!showStageVideo}
+          onClick={() => setShowStageVideo(false)}
+        >
+          <span className="variant-thumbnail"><Image src={variantImages.classic} alt="" width={82} height={82} draggable={false} /></span>
+          <span className="variant-caption">Free</span>
+        </button>
         {variantChoices.map((item) => (
           <button
             key={item.id}
@@ -464,6 +488,21 @@ export default function Home() {
             <span className="variant-caption">{item.label}</span>
           </button>
         ))}
+        <button className="variant-video-trigger" type="button" onClick={() => setShowStageVideo((current) => !current)} aria-label={showStageVideo ? "Show cigarette in the main scene" : "Show video in the main scene"} aria-pressed={showStageVideo}>
+          <video
+            className="variant-video"
+            src="/320757_medium.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            tabIndex={-1}
+            onContextMenu={(event) => event.preventDefault()}
+            onDragStart={(event) => event.preventDefault()}
+          />
+        </button>
       </div>
       <button className="gift-share" type="button" onClick={() => void shareGift()} aria-label="Gift sutta to your friend">
         <DotLottieReact src="/referral-gift.lottie" autoplay loop className="gift-animation" aria-hidden="true" />

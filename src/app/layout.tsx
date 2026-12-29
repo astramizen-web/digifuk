@@ -3,6 +3,7 @@ import "./globals.css";
 
 export const viewport: Viewport = {
   themeColor: "#0e0d0b",
+  viewportFit: "cover",
 };
 
 const shareTitle = "A digital sutta for you | Digi Fuk";
