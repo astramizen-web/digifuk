@@ -436,7 +436,7 @@ export default function Home() {
 
   return (
     <main className={`scene theme-${variant}${showStageVideo ? " video-playing" : ""}`} style={visualStyle} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
-      <video
+      {showStageVideo && <video
         className="scene-video"
         src="/320757_medium.mp4"
         autoPlay
@@ -448,7 +448,7 @@ export default function Home() {
         tabIndex={-1}
         onContextMenu={(event) => event.preventDefault()}
         onDragStart={(event) => event.preventDefault()}
-      />
+      />}
       <div className="atmosphere" />
       <div className="floor-shadow" />
       <button className={`mic-access mic-${micStatus}`} type="button" onClick={handleMicButton} disabled={micStatus === "requesting"} aria-label={micStatus === "listening" ? "Turn off microphone" : "Enable microphone"}>
