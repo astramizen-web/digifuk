@@ -6,6 +6,8 @@ Two image circles at the upper-right switch to Mint and Girls flavour cutouts. C
 
 Mint and Girls flavour show a ₹5 UPI checkout sheet. The sheet creates a QR code locally for `vivo7281@ptyes` and offers a UPI app link. The link does not automatically unlock the flavours or verify payment. A payment gateway with server-side confirmation is required for an enforced paywall.
 
+The “Gift sutta to your friend” button opens the device share sheet and falls back to copying a link. Gift links open a short digital-only welcome card before the interactive scene. Campaign links include `utm_campaign=gift_sutta`.
+
 The selector thumbnails are real India product listing photos: [Gold Flake Indie Mint](https://www.suttakart.com/product/30750445/Indie-Mint-Pack-of-10-Sticks) and [ESSE Special Gold](https://blinkit.com/prn/esse-special-gold/prid/673880). The animated cigarette cutouts are generated interpretations, not exact photos of those products. “Girls flavour” is a UI label, not a verified product name or popularity ranking.
 
 ## Run locally

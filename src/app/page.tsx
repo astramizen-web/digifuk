@@ -133,6 +133,9 @@ export default function Home() {
   const [smoking, setSmoking] = useState(false);
   const variant: Variant = "classic";
   const [unlockOpen, setUnlockOpen] = useState(false);
+  const [giftOpen, setGiftOpen] = useState(false);
+  const [shareFallbackUrl, setShareFallbackUrl] = useState("");
+  const [shareFeedback, setShareFeedback] = useState("");
   const [qrData, setQrData] = useState("");
   const [qrError, setQrError] = useState(false);
   const [micStatus, setMicStatus] = useState<MicStatus>("idle");
@@ -170,6 +173,23 @@ export default function Home() {
     window.addEventListener("keydown", closeOnEscape);
     return () => { cancelled = true; window.removeEventListener("keydown", closeOnEscape); };
   }, [unlockOpen]);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("gift") === "1") setGiftOpen(true);
+  }, []);
+
+  useEffect(() => {
+    if (!giftOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setGiftOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [giftOpen]);
+
+  useEffect(() => {
+    if (!shareFeedback) return;
+    const timeout = window.setTimeout(() => setShareFeedback(""), 3000);
+    return () => window.clearTimeout(timeout);
+  }, [shareFeedback]);
 
   const playSparkSound = useCallback(() => {
     try {
@@ -374,6 +394,36 @@ export default function Home() {
 
   const micLabel = micStatus === "listening" ? "MIC ON" : micStatus === "requesting" ? "ALLOW MIC" : micStatus === "calibrating" ? "CALIBRATING" : micStatus === "tap" ? "TAP TO START" : micStatus === "unavailable" ? "HTTPS FOR MIC" : "ENABLE MIC";
   const chooseVariant = () => setUnlockOpen(true);
+  const shareGift = async () => {
+    const giftUrl = new URL("/", window.location.origin);
+    giftUrl.searchParams.set("gift", "1");
+    giftUrl.searchParams.set("utm_source", "friend_share");
+    giftUrl.searchParams.set("utm_medium", "share");
+    giftUrl.searchParams.set("utm_campaign", "gift_sutta");
+    const url = giftUrl.toString();
+    setShareFeedback("");
+    setShareFallbackUrl("");
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "A digital sutta for you | Digi Fuk",
+          text: "A friend sent you a digital sutta. Open it and tap to light it.",
+          url,
+        });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareFeedback("Gift link copied");
+    } catch {
+      setShareFallbackUrl(url);
+    }
+  };
   const visualStyle = {
     "--burn-speed": `${Math.max(0.16, 0.65 - intensity * 0.49).toFixed(2)}s`,
     "--smoke-speed": `${Math.max(1.15, 3.7 - intensity * 2.55).toFixed(2)}s`,
@@ -420,6 +470,12 @@ export default function Home() {
           </button>
         ))}
       </div>
+      <button className="gift-share" type="button" onClick={() => void shareGift()} aria-label="Gift sutta to your friend">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.7" /><path d="M2 9h20M12 9v12M12 9C7 9 5 7.5 5 5.7 5 4.2 6 3 7.5 3 9.7 3 11.2 6 12 9Zm0 0c5 0 7-1.5 7-3.3C19 4.2 18 3 16.5 3 14.3 3 12.8 6 12 9Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>
+        <span>Gift sutta to your friend</span>
+      </button>
+      {shareFeedback && <div className="gift-feedback" role="status">{shareFeedback}</div>}
+      {shareFallbackUrl && <div className="gift-fallback"><label htmlFor="gift-link">Copy this gift link</label><input id="gift-link" readOnly value={shareFallbackUrl} onFocus={(event) => event.currentTarget.select()} /><button type="button" onClick={() => setShareFallbackUrl("")} aria-label="Close gift link">×</button></div>}
       {unlockOpen && <>
         <div className="unlock-backdrop" onClick={() => setUnlockOpen(false)} />
         <section className="unlock-sheet" role="dialog" aria-modal="true" aria-labelledby="unlock-title" aria-describedby="unlock-description">
@@ -433,6 +489,16 @@ export default function Home() {
           </div>
           <a className="unlock-buy" href={upiPaymentUrl}>Buy now · Open UPI app</a>
           <p className="unlock-note">Payment is not automatically verified in this demo.</p>
+        </section>
+      </>}
+      {giftOpen && <>
+        <div className="gift-backdrop" onClick={() => setGiftOpen(false)} />
+        <section className="gift-sheet" role="dialog" aria-modal="true" aria-labelledby="gift-title" aria-describedby="gift-description">
+          <button className="gift-close" type="button" aria-label="Close gift" onClick={() => setGiftOpen(false)}>×</button>
+          <span className="gift-eyebrow">A GIFT FROM A FRIEND</span>
+          <h2 id="gift-title">A digital sutta for you</h2>
+          <p id="gift-description">Take a moment. Tap to light it, then breathe. This is a digital experience; no physical product is sent.</p>
+          <button className="gift-light" type="button" onClick={() => { setGiftOpen(false); activate(); }}>Light it</button>
         </section>
       </>}
     </main>
