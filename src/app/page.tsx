@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import QRCode from "qrcode";
 
 type Variant = "classic" | "mint" | "girls";
 type MicStatus = "idle" | "requesting" | "tap" | "calibrating" | "listening" | "error" | "unavailable";
@@ -16,6 +17,9 @@ const variantChoices = [
   { id: "mint", label: "Mint", thumbnail: "/mint-real-pack.webp" },
   { id: "girls", label: "Girls flavour", thumbnail: "/girls-real-pack.jpg" },
 ] as const;
+
+const unlockStorageKey = "digifuk:flavours-unlocked";
+const upiPaymentUrl = "upi://pay?pa=vivo7281%40ptyes&pn=Digi%20Fuk&am=5.00&cu=INR&tn=Digi%20Fuk%20digital%20flavour%20unlock";
 
 function Cigarette({ burning, smoking, variant }: { burning: boolean; smoking: boolean; variant: Variant }) {
   return (
@@ -129,6 +133,11 @@ export default function Home() {
   const [burning, setBurning] = useState(false);
   const [smoking, setSmoking] = useState(false);
   const [variant, setVariant] = useState<Variant>("classic");
+  const [unlocked, setUnlocked] = useState(false);
+  const [unlockOpen, setUnlockOpen] = useState(false);
+  const [pendingVariant, setPendingVariant] = useState<"mint" | "girls">("mint");
+  const [qrData, setQrData] = useState("");
+  const [qrError, setQrError] = useState(false);
   const [micStatus, setMicStatus] = useState<MicStatus>("idle");
   const [intensity, setIntensity] = useState(0);
   const micStartingRef = useRef(false);
@@ -151,6 +160,23 @@ export default function Home() {
     micContextRef.current = null;
     micStartingRef.current = false;
   }, []);
+
+  useEffect(() => {
+    try { setUnlocked(window.localStorage.getItem(unlockStorageKey) === "true"); } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (!unlockOpen) return;
+    let cancelled = false;
+    setQrData("");
+    setQrError(false);
+    void QRCode.toDataURL(upiPaymentUrl, { width: 220, margin: 2, errorCorrectionLevel: "M" })
+      .then((url) => { if (!cancelled) setQrData(url); })
+      .catch(() => { if (!cancelled) setQrError(true); });
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setUnlockOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => { cancelled = true; window.removeEventListener("keydown", closeOnEscape); };
+  }, [unlockOpen]);
 
   const playSparkSound = useCallback(() => {
     try {
@@ -354,6 +380,17 @@ export default function Home() {
   };
 
   const micLabel = micStatus === "listening" ? "MIC ON" : micStatus === "requesting" ? "ALLOW MIC" : micStatus === "calibrating" ? "CALIBRATING" : micStatus === "tap" ? "TAP TO START" : micStatus === "unavailable" ? "HTTPS FOR MIC" : "ENABLE MIC";
+  const chooseVariant = (choice: "mint" | "girls") => {
+    if (unlocked) { setVariant(choice); return; }
+    setPendingVariant(choice);
+    setUnlockOpen(true);
+  };
+  const confirmUnlock = () => {
+    try { window.localStorage.setItem(unlockStorageKey, "true"); } catch {}
+    setUnlocked(true);
+    setVariant(pendingVariant);
+    setUnlockOpen(false);
+  };
   const visualStyle = {
     "--burn-speed": `${Math.max(0.16, 0.65 - intensity * 0.49).toFixed(2)}s`,
     "--smoke-speed": `${Math.max(1.15, 3.7 - intensity * 2.55).toFixed(2)}s`,
@@ -390,16 +427,33 @@ export default function Home() {
         {variantChoices.map((item) => (
           <button
             key={item.id}
-            className={`variant-choice variant-${item.id}${variant === item.id ? " selected" : ""}`}
+            className={`variant-choice variant-${item.id}${variant === item.id ? " selected" : ""}${unlocked ? "" : " locked"}`}
             type="button"
+            aria-label={unlocked ? `Show ${item.label}` : `Unlock ${item.label} for ₹5`}
             aria-pressed={variant === item.id}
-            onClick={() => setVariant(item.id)}
+            onClick={() => chooseVariant(item.id)}
           >
-            <span className="variant-thumbnail"><Image src={item.thumbnail} alt="" width={82} height={82} draggable={false} /></span>
+            <span className="variant-thumbnail"><Image src={item.thumbnail} alt="" width={82} height={82} draggable={false} />{!unlocked && <span className="variant-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></span>}</span>
             <span className="variant-caption">{item.label}</span>
           </button>
         ))}
       </div>
+      {unlockOpen && <>
+        <div className="unlock-backdrop" onClick={() => setUnlockOpen(false)} />
+        <section className="unlock-sheet" role="dialog" aria-modal="true" aria-labelledby="unlock-title" aria-describedby="unlock-description">
+          <button className="unlock-close" type="button" aria-label="Close" onClick={() => setUnlockOpen(false)}>×</button>
+          <span className="unlock-eyebrow">DIGI FUK · DIGITAL EXPERIENCE</span>
+          <h2 id="unlock-title">Unlock both flavours <span>for ₹5</span></h2>
+          <p id="unlock-description">A digital pause to breathe and ride out a craving. This payment is for the on-screen experience only; no physical product is delivered.</p>
+          <div className="unlock-payment">
+            <div className="unlock-qr">{qrData ? <Image src={qrData} alt="UPI QR code to pay ₹5 to vivo7281@ptyes" width={196} height={196} unoptimized /> : <span>{qrError ? "QR unavailable" : "Loading QR…"}</span>}</div>
+            <div className="unlock-payee"><strong>₹5.00</strong><span>UPI ID: vivo7281@ptyes</span><small>Check the recipient in your UPI app before paying.</small></div>
+          </div>
+          <a className="unlock-buy" href={upiPaymentUrl}>Buy now · Open UPI app</a>
+          <button className="unlock-confirm" type="button" onClick={confirmUnlock}>I’ve paid — unlock on this device</button>
+          <p className="unlock-note">Payment is not automatically verified in this demo. Tap the button above after completing your UPI payment.</p>
+        </section>
+      </>}
     </main>
   );
 }
