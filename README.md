@@ -6,7 +6,7 @@ Two image circles at the upper-right switch to Mint and Girls flavour cutouts. C
 
 Mint and Girls flavour show a ₹5 UPI checkout sheet. The sheet creates a QR code locally for `vivo7281@ptyes` and offers a UPI app link. The link does not automatically unlock the flavours or verify payment. A payment gateway with server-side confirmation is required for an enforced paywall.
 
-The “Gift sutta to your friend” button opens the device share sheet and falls back to copying a link. Gift links open a short digital-only welcome card before the interactive scene. Campaign links include `utm_campaign=gift_sutta`.
+The “Gift sutta to your friend” button opens the device share sheet and falls back to copying a link. Gift links open the interactive scene directly. Campaign links include `utm_campaign=gift_sutta`.
 
 Shared links use a Digi Fuk box image in their Open Graph preview at `https://digifuk.fun/opengraph-image.png`.
 

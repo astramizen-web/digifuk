@@ -83,20 +83,12 @@ body { background: #0e0d0b; overflow: hidden; }
 .gift-share { position: absolute; z-index: 5; right: 8px; bottom: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; width: 116px; min-height: 94px; padding: 4px; border: 0; background: transparent; color: #f4e8db; font: 700 11px/1.25 Arial, sans-serif; letter-spacing: .02em; text-align: center; text-shadow: 0 2px 5px #000; cursor: pointer; }
 .gift-share:hover { color: #fff; }
 .gift-animation { display: block; width: 68px; height: 68px; }
-.gift-share:focus-visible, .gift-light:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.gift-share:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .gift-feedback { position: absolute; z-index: 6; right: 23px; bottom: 74px; padding: 8px 11px; border-radius: 8px; background: #31241e; color: #f4e8db; font: 700 11px Arial, sans-serif; }
 .gift-fallback { position: absolute; z-index: 6; right: 23px; bottom: 74px; width: min(320px, calc(100% - 24px)); padding: 13px 39px 13px 13px; border: 1px solid #bb9072; border-radius: 12px; background: #31241e; color: #f4e8db; font: 12px Arial, sans-serif; box-shadow: 0 12px 30px #0008; }
 .gift-fallback label { display: block; margin-bottom: 7px; }
 .gift-fallback input { width: 100%; padding: 8px; border: 1px solid #c2a1837a; border-radius: 5px; background: #171411; color: #fff; font: 11px Arial, sans-serif; -webkit-user-select: text; user-select: text; }
 .gift-fallback button { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: #fff; font-size: 21px; cursor: pointer; }
-.gift-backdrop { position: fixed; inset: 0; z-index: 20; background: #050403bd; backdrop-filter: blur(5px); }
-.gift-sheet { position: fixed; z-index: 21; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(400px, calc(100% - 32px)); padding: 30px; border: 1px solid #bb9072; border-radius: 22px; background: linear-gradient(150deg, #31241e, #171411 72%); color: #f9efe4; box-shadow: 0 30px 80px #000c; font-family: Arial, sans-serif; }
-.gift-close { position: absolute; top: 13px; right: 14px; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; color: #e9d9c7; font: 400 27px/1 Arial, sans-serif; cursor: pointer; }
-.gift-eyebrow { color: #eeb18a; font-size: 10px; font-weight: 700; letter-spacing: .18em; }
-.gift-sheet h2 { margin: 17px 20px 10px 0; font-size: 29px; line-height: 1.1; letter-spacing: -.05em; }
-.gift-sheet p { margin: 0; color: #d3c4b6; font-size: 13px; line-height: 1.55; }
-.gift-light { width: 100%; min-height: 46px; margin-top: 22px; border: 1px solid #f18a52; border-radius: 9px; background: #f18a52; color: #21120b; font: 700 13px Arial, sans-serif; cursor: pointer; }
-.gift-light:hover { background: #ffa06d; }
 .unlock-backdrop { position: fixed; inset: 0; z-index: 20; background: #050403bd; backdrop-filter: blur(5px); }
 .unlock-sheet { position: fixed; z-index: 21; left: 50%; bottom: 20px; transform: translateX(-50%); width: min(460px, calc(100% - 24px)); max-height: calc(100svh - 30px); overflow-y: auto; padding: 29px; border: 1px solid #bb9072; border-radius: 23px; background: linear-gradient(150deg, #31241e, #171411 72%); color: #f9efe4; box-shadow: 0 30px 80px #000c; font-family: Arial, sans-serif; }
 .unlock-close { position: absolute; top: 13px; right: 14px; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; color: #e9d9c7; font: 400 27px/1 Arial, sans-serif; cursor: pointer; }
@@ -158,7 +150,6 @@ body { background: #0e0d0b; overflow: hidden; }
   .gift-share { right: 5px; bottom: calc(30px + env(safe-area-inset-bottom)); width: 108px; min-height: 92px; font-size: 10px; }
   .gift-animation { width: 64px; height: 64px; }
   .gift-feedback, .gift-fallback { right: 10px; bottom: calc(132px + env(safe-area-inset-bottom)); }
-  .gift-sheet { padding: 26px 22px; }
   .cigarette-holder { left: -130px; width: min(1100px, max(220px, calc(116svh - 220px - env(safe-area-inset-bottom)))); translate: 0 20px; }
   .floor-shadow { left: calc(50% - 130px); bottom: calc(63px + env(safe-area-inset-bottom)); }
   .atmosphere { left: calc(50% - 110px); width: 110vw; top: 37%; }

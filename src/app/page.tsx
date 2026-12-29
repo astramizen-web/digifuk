@@ -139,7 +139,6 @@ export default function Home() {
   const [smoking, setSmoking] = useState(false);
   const variant: Variant = "classic";
   const [unlockOpen, setUnlockOpen] = useState(false);
-  const [giftOpen, setGiftOpen] = useState(false);
   const [shareFallbackUrl, setShareFallbackUrl] = useState("");
   const [shareFeedback, setShareFeedback] = useState("");
   const [qrData, setQrData] = useState("");
@@ -179,17 +178,6 @@ export default function Home() {
     window.addEventListener("keydown", closeOnEscape);
     return () => { cancelled = true; window.removeEventListener("keydown", closeOnEscape); };
   }, [unlockOpen]);
-
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("gift") === "1") setGiftOpen(true);
-  }, []);
-
-  useEffect(() => {
-    if (!giftOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setGiftOpen(false); };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [giftOpen]);
 
   useEffect(() => {
     if (!shareFeedback) return;
@@ -496,16 +484,6 @@ export default function Home() {
           </div>
           <a className="unlock-buy" href={upiPaymentUrl}>Buy now · Open UPI app</a>
           <p className="unlock-note">Payment is not automatically verified in this demo.</p>
-        </section>
-      </>}
-      {giftOpen && <>
-        <div className="gift-backdrop" onClick={() => setGiftOpen(false)} />
-        <section className="gift-sheet" role="dialog" aria-modal="true" aria-labelledby="gift-title" aria-describedby="gift-description">
-          <button className="gift-close" type="button" aria-label="Close gift" onClick={() => setGiftOpen(false)}>×</button>
-          <span className="gift-eyebrow">A GIFT FROM A FRIEND</span>
-          <h2 id="gift-title">A digital sutta for you</h2>
-          <p id="gift-description">Take a moment. Tap to light it, then breathe. This is a digital experience; no physical product is sent.</p>
-          <button className="gift-light" type="button" onClick={() => { setGiftOpen(false); activate(); }}>Light it</button>
         </section>
       </>}
     </main>
