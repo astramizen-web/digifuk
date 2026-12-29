@@ -135,7 +135,6 @@ export default function Home() {
   const [variant, setVariant] = useState<Variant>("classic");
   const [unlocked, setUnlocked] = useState(false);
   const [unlockOpen, setUnlockOpen] = useState(false);
-  const [pendingVariant, setPendingVariant] = useState<"mint" | "girls">("mint");
   const [qrData, setQrData] = useState("");
   const [qrError, setQrError] = useState(false);
   const [micStatus, setMicStatus] = useState<MicStatus>("idle");
@@ -382,14 +381,7 @@ export default function Home() {
   const micLabel = micStatus === "listening" ? "MIC ON" : micStatus === "requesting" ? "ALLOW MIC" : micStatus === "calibrating" ? "CALIBRATING" : micStatus === "tap" ? "TAP TO START" : micStatus === "unavailable" ? "HTTPS FOR MIC" : "ENABLE MIC";
   const chooseVariant = (choice: "mint" | "girls") => {
     if (unlocked) { setVariant(choice); return; }
-    setPendingVariant(choice);
     setUnlockOpen(true);
-  };
-  const startDemoPurchase = () => {
-    try { window.localStorage.setItem(unlockStorageKey, "true"); } catch {}
-    setUnlocked(true);
-    setVariant(pendingVariant);
-    setUnlockOpen(false);
   };
   const visualStyle = {
     "--burn-speed": `${Math.max(0.16, 0.65 - intensity * 0.49).toFixed(2)}s`,
@@ -449,8 +441,8 @@ export default function Home() {
             <div className="unlock-qr">{qrData ? <Image src={qrData} alt="UPI QR code to pay ₹5 to vivo7281@ptyes" width={196} height={196} unoptimized /> : <span>{qrError ? "QR unavailable" : "Loading QR…"}</span>}</div>
             <div className="unlock-payee"><strong>₹5.00</strong><span>UPI ID: vivo7281@ptyes</span><small>Check the recipient in your UPI app before paying.</small></div>
           </div>
-          <a className="unlock-buy" href={upiPaymentUrl} onClick={startDemoPurchase}>Buy now · Open UPI app</a>
-          <p className="unlock-note">Demo unlocks when Buy now is tapped. Payment is not automatically verified.</p>
+          <a className="unlock-buy" href={upiPaymentUrl}>Buy now · Open UPI app</a>
+          <p className="unlock-note">Payment is not automatically verified in this demo.</p>
         </section>
       </>}
     </main>
