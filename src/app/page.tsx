@@ -18,7 +18,6 @@ const variantChoices = [
   { id: "girls", label: "Girls flavour", thumbnail: "/girls-real-pack.jpg" },
 ] as const;
 
-const unlockStorageKey = "digifuk:flavours-unlocked";
 const upiPaymentUrl = "upi://pay?pa=vivo7281%40ptyes&pn=Digi%20Fuk&am=5.00&cu=INR&tn=Digi%20Fuk%20digital%20flavour%20unlock";
 
 function Cigarette({ burning, smoking, variant }: { burning: boolean; smoking: boolean; variant: Variant }) {
@@ -132,8 +131,7 @@ function Cigarette({ burning, smoking, variant }: { burning: boolean; smoking: b
 export default function Home() {
   const [burning, setBurning] = useState(false);
   const [smoking, setSmoking] = useState(false);
-  const [variant, setVariant] = useState<Variant>("classic");
-  const [unlocked, setUnlocked] = useState(false);
+  const variant: Variant = "classic";
   const [unlockOpen, setUnlockOpen] = useState(false);
   const [qrData, setQrData] = useState("");
   const [qrError, setQrError] = useState(false);
@@ -158,10 +156,6 @@ export default function Home() {
     void micContextRef.current?.close();
     micContextRef.current = null;
     micStartingRef.current = false;
-  }, []);
-
-  useEffect(() => {
-    try { setUnlocked(window.localStorage.getItem(unlockStorageKey) === "true"); } catch {}
   }, []);
 
   useEffect(() => {
@@ -379,10 +373,7 @@ export default function Home() {
   };
 
   const micLabel = micStatus === "listening" ? "MIC ON" : micStatus === "requesting" ? "ALLOW MIC" : micStatus === "calibrating" ? "CALIBRATING" : micStatus === "tap" ? "TAP TO START" : micStatus === "unavailable" ? "HTTPS FOR MIC" : "ENABLE MIC";
-  const chooseVariant = (choice: "mint" | "girls") => {
-    if (unlocked) { setVariant(choice); return; }
-    setUnlockOpen(true);
-  };
+  const chooseVariant = () => setUnlockOpen(true);
   const visualStyle = {
     "--burn-speed": `${Math.max(0.16, 0.65 - intensity * 0.49).toFixed(2)}s`,
     "--smoke-speed": `${Math.max(1.15, 3.7 - intensity * 2.55).toFixed(2)}s`,
@@ -419,13 +410,12 @@ export default function Home() {
         {variantChoices.map((item) => (
           <button
             key={item.id}
-            className={`variant-choice variant-${item.id}${variant === item.id ? " selected" : ""}${unlocked ? "" : " locked"}`}
+            className={`variant-choice variant-${item.id} locked`}
             type="button"
-            aria-label={unlocked ? `Show ${item.label}` : `Unlock ${item.label} for ₹5`}
-            aria-pressed={variant === item.id}
-            onClick={() => chooseVariant(item.id)}
+            aria-label={`Unlock ${item.label} for ₹5`}
+            onClick={chooseVariant}
           >
-            <span className="variant-thumbnail"><Image src={item.thumbnail} alt="" width={82} height={82} draggable={false} />{!unlocked && <span className="variant-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></span>}</span>
+            <span className="variant-thumbnail"><Image src={item.thumbnail} alt="" width={82} height={82} draggable={false} /><span className="variant-lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" strokeWidth="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></span></span>
             <span className="variant-caption">{item.label}</span>
           </button>
         ))}
